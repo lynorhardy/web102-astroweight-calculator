@@ -1,0 +1,224 @@
+/* Reset-ish */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-dark: #050816;
+  --accent: #7c3aed;
+  --accent-soft: rgba(124, 58, 237, 0.2);
+  --accent-strong: rgba(124, 58, 237, 0.6);
+  --card-bg: rgba(15, 23, 42, 0.9);
+  --text-main: #f9fafb;
+  --text-muted: #9ca3af;
+  --danger: #f97373;
+  --radius-xl: 18px;
+  --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.6);
+  --transition-fast: 180ms ease-out;
+  --transition-med: 260ms ease-out;
+}
+
+/* Full-page spacey background */
+body {
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 10% 20%, #1f2933 0, transparent 50%),
+    radial-gradient(circle at 80% 0%, #4c1d95 0, transparent 55%),
+    radial-gradient(circle at 0% 100%, #0f766e 0, transparent 55%),
+    radial-gradient(circle at 100% 100%, #7e22ce 0, transparent 55%),
+    var(--bg-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* Centering wrapper */
+.astro-wrapper {
+  width: 100%;
+  max-width: 480px;
+}
+
+/* Glassy card */
+.astro-card {
+  position: relative;
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  padding: 24px 22px 26px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  backdrop-filter: blur(16px);
+  overflow: hidden;
+}
+
+/* Subtle glow orb behind card content */
+.astro-card::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, var(--accent-strong), transparent 60%);
+  top: -120px;
+  right: -80px;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Starfield overlay */
+.astro-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 15% 20%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 70% 40%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 30% 80%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 85% 85%, rgba(255,255,255,0.9), transparent);
+  opacity: 0.25;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Make sure content sits above ::before/::after */
+.astro-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Title */
+.astro-card h1 {
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+  letter-spacing: 0.04em;
+}
+
+.astro-card h1::after {
+  content: "☄️";
+  margin-left: 8px;
+  font-size: 1.1rem;
+}
+
+/* Optional subtitle if you add one */
+.astro-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+/* Form layout */
+.astro-card label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 10px;
+  margin-bottom: 4px;
+}
+
+.astro-row {
+  display: flex;
+  gap: 10px;
+}
+
+/* Inputs & selects */
+.astro-card input[type="number"],
+.astro-card select {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  background: rgba(15, 23, 42, 0.85);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast), background var(--transition-fast);
+}
+
+.astro-card input[type="number"]::placeholder {
+  color: rgba(148, 163, 184, 0.7);
+}
+
+.astro-card input[type="number"]:focus,
+.astro-card select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+/* Button */
+.astro-card button,
+.astro-btn {
+  margin-top: 14px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, var(--accent), #22c55e);
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(34, 197, 94, 0.35);
+  transform: translateY(0);
+  transition: transform var(--transition-med), box-shadow var(--transition-med), filter var(--transition-med);
+}
+
+.astro-card button:hover,
+.astro-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 35px rgba(34, 197, 94, 0.45);
+  filter: brightness(1.06);
+}
+
+.astro-card button:active,
+.astro-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 8px 18px rgba(34, 197, 94, 0.3);
+}
+
+/* Result text */
+#result,
+.astro-result {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  font-size: 0.9rem;
+  color: var(--text-main);
+  min-height: 20px;
+}
+
+/* If you show errors, you can add a class .error to result */
+.astro-result.error,
+#result.error {
+  border-color: rgba(248, 113, 113, 0.9);
+  color: var(--danger);
+}
+
+/* Tiny footer / credit if you add one */
+.astro-footer {
+  margin-top: 14px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* Mobile fine-tuning */
+@media (max-width: 480px) {
+  .astro-card {
+    padding: 20px 16px 22px;
+  }
+
+  .astro-card h1 {
+    font-size: 1.3rem;
+  }
+}

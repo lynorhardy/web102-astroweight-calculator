@@ -1,15 +1,54 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Astro Weight Calculator</title>
 
-<head>
-  <meta charset="utf-8">
-  <title>Astro Weight Calculator</title>
-</head>
+    <!-- Step 8: optional styling file -->
+    <link rel="stylesheet" href="style.css" />
 
-<body>
-  <!-- Write your markup here  -->
+    <!-- Optional: Google font if you want to style later -->
+    <!--
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+    -->
+  </head>
+  <body>
+    <div class="astro-wrapper">
+      <div class="astro-card">
 
-  <script src="main.js" charset="utf-8"></script>
-</body>
+  <h1>Astro Weight Calculator</h1>
 
+<div>
+  <label for="item-name">What are you weighing?</label>
+  <input
+    id="item-name"
+    type="text"
+    placeholder="e.g. helmet, med kit, ruck"
+  />
+</div>
+
+<div>
+  <label for="user-weight">Weight on Earth (lbs)</label>
+  <input
+    id="user-weight"
+    type="number"
+    placeholder="e.g. 150"
+  />
+</div>
+
+<div>
+  <label for="planets">Destination planet or body</label>
+  <select id="planets"></select>
+</div>
+
+<button id="calculate-button">Calculate Weight</button>
+
+<p id="output"></p>
+
+
+    <!-- Make sure this is at the bottom so the HTML elements exist before JS runs -->
+    <script src="main.js"></script>
+  </body>
 </html>
